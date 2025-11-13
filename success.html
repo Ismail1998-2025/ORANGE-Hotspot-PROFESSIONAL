@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>متصل بالإنترنت</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-wrapper">
+        <div class="app-container success-container">
+            <div class="success-header">
+                <div class="success-icon">
+                    <i class="fas fa-check-circle"></i>
+                </div>
+                <h1>متصل</h1>
+                <p>اتصالك نشط وآمن</p>
+            </div>
+
+            <div class="timer-section">
+                <p class="timer-label">الوقت المتبقي</p>
+                <div class="timer-display" id="timerDisplay">08:00:00</div>
+            </div>
+
+            <div class="connection-info">
+                <div class="info-item">
+                    <i class="fas fa-wifi"></i>
+                    <span>شبكة ORANGE متصلة</span>
+                </div>
+                <div class="info-item">
+                    <i class="fas fa-globe"></i>
+                    <span>الإنترنت متاح</span>
+                </div>
+            </div>
+
+            <button onclick="handleLogout()" class="btn-logout">
+                <i class="fas fa-sign-out-alt"></i>
+                قطع الاتصال
+            </button>
+        </div>
+    </div>
+
+    <script>
+        function startTimer() {
+            let remaining = 8 * 3600;
+            const display = document.getElementById("timerDisplay");
+
+            const update = () => {
+                const h = Math.floor(remaining / 3600);
+                const m = Math.floor((remaining % 3600) / 60);
+                const s = remaining % 60;
+
+                display.textContent = 
+                    String(h).padStart(2, "0") + ":" +
+                    String(m).padStart(2, "0") + ":" +
+                    String(s).padStart(2, "0");
+
+                if (remaining > 0) {
+                    remaining--;
+                    setTimeout(update, 1000);
+                }
+            };
+
+            update();
+        }
+
+        function handleLogout() {
+            if (confirm("هل تريد قطع الاتصال؟")) {
+                window.location.href = "index.html";
+            }
+        }
+
+        document.addEventListener("DOMContentLoaded", startTimer);
+    </script>
+</body>
+</html>

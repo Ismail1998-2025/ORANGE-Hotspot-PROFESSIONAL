@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <title>Orange Net - نظام الدخول الذكي</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-wrapper">
+        <div class="app-container">
+            <!-- Logo & Header -->
+            <div class="header">
+                <div class="logo-container">
+                    <div class="logo">O</div>
+                </div>
+                <h1>Orange Net</h1>
+                <p>نظام الدخول الذكي</p>
+            </div>
+
+            <!-- Navigation Tabs -->
+            <div class="nav-tabs">
+                <button class="nav-tab active" onclick="setTab(0)">
+                    <i class="fas fa-keyboard"></i>
+                    <span>إدخال يدوي</span>
+                </button>
+                <button class="nav-tab" onclick="setTab(1)">
+                    <i class="fas fa-camera"></i>
+                    <span>مسح ذكي</span>
+                </button>
+            </div>
+
+            <!-- Alerts -->
+            <div id="msgBox" class="msg-box"></div>
+
+            <!-- Tab 1: Manual Login -->
+            <div id="tab-manual" class="tab-panel active">
+                <form onsubmit="handleManualLogin(event)" class="form">
+                    <div class="form-field">
+                        <label>رقم البطاقة</label>
+                        <input type="text" id="cardInput" placeholder="أدخل رقم البطاقة" required>
+                    </div>
+
+                    <div class="form-field">
+                        <label>الرقم السري</label>
+                        <input type="password" id="pinInput" placeholder="أدخل الرقم السري" required>
+                    </div>
+
+                    <button type="submit" class="btn-login">
+                        <i class="fas fa-sign-in-alt"></i>
+                        دخول
+                    </button>
+                </form>
+            </div>
+
+            <!-- Tab 2: Camera Scan -->
+            <div id="tab-camera" class="tab-panel">
+                <div class="camera-view">
+                    <video id="cameraFeed" playsinline autoplay muted></video>
+                    <div class="scan-overlay">
+                        <div class="scan-frame"></div>
+                    </div>
+                    <button class="btn-close-camera" onclick="closeCamera()">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
